@@ -5,7 +5,7 @@ import { defineConfig } from 'vite'
 // Local development runs at "/". Production builds use the GitHub Pages
 // repository path by default. Override with VITE_BASE_PATH if hosting elsewhere.
 export default defineConfig(({ command }) => ({
-  base: command === 'serve' ? '/' : (process.env.VITE_BASE_PATH ?? '/nilanshu-portfolio/'),
+  base: command === 'serve' ? '/' : (process.env.VITE_BASE_PATH ?? '/3D-Art-portfolio/'),
   plugins: [react(), tailwindcss()],
   build: {
     target: 'es2020',
