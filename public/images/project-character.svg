@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Demo concept: Sentinel helmet bust">
+  <title>Demo concept: Sentinel helmet bust</title>
+  
+  <defs>
+    <radialGradient id="ambient" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#2A1710" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#13100F" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#080808" stop-opacity="1"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF9A5A" stop-opacity="0.95"/>
+      <stop offset="22%" stop-color="#FF6B35" stop-opacity="0.6"/>
+      <stop offset="60%" stop-color="#FF4D1C" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FF4D1C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shaft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF9A5A" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#FF6B35" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FF6B35" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="mono" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#070707"/>
+      <stop offset="55%" stop-color="#1B1817"/>
+      <stop offset="88%" stop-color="#33241D"/>
+      <stop offset="100%" stop-color="#FF6B35" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="monoDark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#050505"/>
+      <stop offset="70%" stop-color="#161413"/>
+      <stop offset="100%" stop-color="#2B1F19"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E1511"/>
+      <stop offset="30%" stop-color="#100E0D"/>
+      <stop offset="100%" stop-color="#060606"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF9A5A" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#FF6B35" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#FF9A5A" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090909"/>
+      <stop offset="35%" stop-color="#23201F"/>
+      <stop offset="62%" stop-color="#3E322B"/>
+      <stop offset="80%" stop-color="#141212"/>
+      <stop offset="100%" stop-color="#060606"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="50%" cy="48%" r="72%">
+      <stop offset="40%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.82"/>
+    </radialGradient>
+    <filter id="blurLg" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="42"/>
+    </filter>
+    <filter id="blurMd" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <filter id="blurSm" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <filter id="grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" seed="59" result="n"/>
+      <feColorMatrix type="saturate" values="0" in="n" result="d"/>
+      <feComponentTransfer in="d" result="g"><feFuncA type="linear" slope="0.09"/></feComponentTransfer>
+      <feBlend mode="screen" in="SourceGraphic" in2="g"/>
+    </filter>
+    
+  </defs>
+  <g filter="url(#grain)">
+    <rect width="1200" height="900" fill="#090909"/>
+    <rect width="1200" height="900" fill="url(#ambient)"/>
+    
+    <ellipse cx="610" cy="400" rx="400" ry="390" fill="url(#glow)" opacity="0.42" filter="url(#blurLg)"/>
+    <rect y="760" width="1200" height="140" fill="#0A0909"/>
+    <!-- plinth -->
+    <path d="M400 760 L800 760 L840 900 L360 900 Z" fill="url(#monoDark)"/>
+    <path d="M400 760 L800 760" stroke="#FF6B35" stroke-opacity="0.35" stroke-width="2"/>
+    <!-- helmet -->
+    <path d="M600 150 C720 150 778 232 770 355 C766 428 736 490 690 528 L690 585 L510 585 L510 528 C464 490 434 428 430 355 C422 232 480 150 600 150 Z" fill="url(#metal)"/>
+    <path d="M600 150 C720 150 778 232 770 355 C766 428 736 490 690 528 L690 585" fill="none" stroke="url(#rim)" stroke-width="4"/>
+    <path d="M600 150 C480 150 422 232 430 355 C434 428 464 490 510 528" fill="none" stroke="#FF6B35" stroke-opacity="0.2" stroke-width="2"/>
+    <!-- faceplate & visor -->
+    <path d="M480 320 Q600 280 720 320 L705 390 Q600 425 495 390 Z" fill="#080808" stroke="#FF6B35" stroke-opacity="0.35" stroke-width="1.5"/>
+    <path d="M500 340 Q600 312 700 340 L690 372 Q600 396 510 372 Z" fill="#FF6B35" opacity="0.78" filter="url(#blurSm)"/>
+    <path d="M520 344 Q600 324 680 344" fill="none" stroke="#FFE5C9" stroke-opacity="0.9" stroke-width="2"/>
+    <!-- panel lines -->
+    <g stroke="#000" stroke-opacity="0.7" stroke-width="2" fill="none">
+      <path d="M600 150 L600 280 M470 440 L540 470 M730 440 L660 470 M510 585 L690 585"/>
+    </g>
+    <path d="M545 505 L655 505" stroke="#FF6B35" stroke-opacity="0.45" stroke-width="2"/>
+    <circle cx="89.8" cy="689.4" r="1.4" fill="#C9754B" opacity="0.30"/>
+    <circle cx="585.3" cy="250.2" r="2.8" fill="#FF6B35" opacity="0.15"/>
+    <circle cx="629.6" cy="185.0" r="0.8" fill="#FF9A5A" opacity="0.39"/>
+    <circle cx="477.1" cy="473.9" r="2.8" fill="#FF6B35" opacity="0.23"/>
+    <circle cx="1168.2" cy="467.3" r="1.4" fill="#FF6B35" opacity="0.64"/>
+    <circle cx="962.6" cy="465.6" r="1.4" fill="#FF9A5A" opacity="0.50"/>
+    <circle cx="752.0" cy="422.4" r="0.8" fill="#C9754B" opacity="0.53"/>
+    <circle cx="828.6" cy="171.8" r="2.8" fill="#FF9A5A" opacity="0.25"/>
+    <circle cx="388.8" cy="316.0" r="0.6" fill="#C9754B" opacity="0.32"/>
+    <circle cx="457.9" cy="886.9" r="0.8" fill="#C9754B" opacity="0.46"/>
+    <circle cx="294.6" cy="86.9" r="1.1" fill="#C9754B" opacity="0.52"/>
+    <circle cx="816.3" cy="726.0" r="1.1" fill="#FF9A5A" opacity="0.15"/>
+    <circle cx="925.5" cy="67.0" r="1.4" fill="#FFD2A8" opacity="0.20"/>
+    <circle cx="990.3" cy="492.3" r="2.0" fill="#FFD2A8" opacity="0.13"/>
+    <circle cx="613.5" cy="707.8" r="1.1" fill="#FF6B35" opacity="0.16"/>
+    <circle cx="469.1" cy="477.1" r="0.8" fill="#FFD2A8" opacity="0.77"/>
+    <circle cx="823.4" cy="739.8" r="0.6" fill="#FFD2A8" opacity="0.77"/>
+    <circle cx="898.9" cy="378.7" r="0.6" fill="#FF9A5A" opacity="0.26"/>
+    <circle cx="1021.2" cy="863.4" r="1.4" fill="#FFD2A8" opacity="0.32"/>
+    <circle cx="407.9" cy="528.3" r="1.1" fill="#C9754B" opacity="0.59"/>
+    <circle cx="1130.3" cy="478.0" r="1.1" fill="#FF9A5A" opacity="0.63"/>
+    <circle cx="549.7" cy="830.4" r="2.0" fill="#FF6B35" opacity="0.46"/>
+    <circle cx="73.9" cy="664.0" r="2.8" fill="#FF9A5A" opacity="0.16"/>
+    <circle cx="528.1" cy="365.2" r="1.1" fill="#FF6B35" opacity="0.27"/>
+    <circle cx="672.3" cy="338.4" r="2.0" fill="#FF9A5A" opacity="0.66"/>
+    <circle cx="833.2" cy="198.4" r="0.8" fill="#FF6B35" opacity="0.49"/>
+    <circle cx="686.8" cy="753.5" r="1.1" fill="#FFD2A8" opacity="0.52"/>
+    <circle cx="857.4" cy="260.7" r="1.1" fill="#C9754B" opacity="0.50"/>
+    <circle cx="743.5" cy="390.5" r="0.6" fill="#FF9A5A" opacity="0.42"/>
+    <circle cx="1226.0" cy="453.6" r="2.0" fill="#C9754B" opacity="0.36"/>
+    <circle cx="692.6" cy="151.0" r="2.0" fill="#C9754B" opacity="0.31"/>
+    <circle cx="633.1" cy="524.4" r="2.0" fill="#C9754B" opacity="0.77"/>
+    <circle cx="62.4" cy="644.0" r="2.0" fill="#FF6B35" opacity="0.37"/>
+    <circle cx="779.9" cy="438.6" r="1.1" fill="#FF9A5A" opacity="0.31"/>
+    <circle cx="354.9" cy="542.4" r="1.4" fill="#FFD2A8" opacity="0.20"/>
+    <circle cx="270.9" cy="635.7" r="2.0" fill="#FF6B35" opacity="0.53"/>
+    <circle cx="1092.7" cy="516.9" r="1.1" fill="#FF6B35" opacity="0.22"/>
+    <circle cx="0.1" cy="280.3" r="0.8" fill="#C9754B" opacity="0.55"/>
+    <circle cx="129.6" cy="894.7" r="1.4" fill="#FF6B35" opacity="0.41"/>
+    <circle cx="397.0" cy="500.2" r="0.6" fill="#FFD2A8" opacity="0.26"/>
+    <circle cx="1023.8" cy="621.5" r="0.6" fill="#FF9A5A" opacity="0.54"/>
+    <circle cx="889.0" cy="577.9" r="0.6" fill="#C9754B" opacity="0.79"/>
+    <circle cx="604.3" cy="575.7" r="1.4" fill="#FF6B35" opacity="0.27"/>
+    <circle cx="602.9" cy="414.3" r="2.8" fill="#FFD2A8" opacity="0.68"/>
+    <circle cx="267.2" cy="195.8" r="2.0" fill="#FF9A5A" opacity="0.31"/>
+    
+    <rect width="1200" height="900" fill="url(#vignette)"/>
+  </g>
+</svg>

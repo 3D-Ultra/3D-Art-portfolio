@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://3d-ultra.github.io/nilanshu-portfolio/sitemap.xml

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Demo breakdown: Geometry and topology study">
+  <title>Demo breakdown: Geometry and topology study</title>
+  
+  <defs>
+    <radialGradient id="ambient" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#2A1710" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#13100F" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#080808" stop-opacity="1"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF9A5A" stop-opacity="0.95"/>
+      <stop offset="22%" stop-color="#FF6B35" stop-opacity="0.6"/>
+      <stop offset="60%" stop-color="#FF4D1C" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FF4D1C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shaft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF9A5A" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#FF6B35" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FF6B35" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="mono" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#070707"/>
+      <stop offset="55%" stop-color="#1B1817"/>
+      <stop offset="88%" stop-color="#33241D"/>
+      <stop offset="100%" stop-color="#FF6B35" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="monoDark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#050505"/>
+      <stop offset="70%" stop-color="#161413"/>
+      <stop offset="100%" stop-color="#2B1F19"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E1511"/>
+      <stop offset="30%" stop-color="#100E0D"/>
+      <stop offset="100%" stop-color="#060606"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF9A5A" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#FF6B35" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#FF9A5A" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090909"/>
+      <stop offset="35%" stop-color="#23201F"/>
+      <stop offset="62%" stop-color="#3E322B"/>
+      <stop offset="80%" stop-color="#141212"/>
+      <stop offset="100%" stop-color="#060606"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="50%" cy="48%" r="72%">
+      <stop offset="40%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.82"/>
+    </radialGradient>
+    <filter id="blurLg" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="42"/>
+    </filter>
+    <filter id="blurMd" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <filter id="blurSm" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <filter id="grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" seed="113" result="n"/>
+      <feColorMatrix type="saturate" values="0" in="n" result="d"/>
+      <feComponentTransfer in="d" result="g"><feFuncA type="linear" slope="0.09"/></feComponentTransfer>
+      <feBlend mode="screen" in="SourceGraphic" in2="g"/>
+    </filter>
+    
+  </defs>
+  <g filter="url(#grain)">
+    <rect width="1200" height="900" fill="#090909"/>
+    <rect width="1200" height="900" fill="url(#ambient)"/>
+    
+    <line x1="0" y1="0" x2="0" y2="900" stroke="#FF6B35" stroke-opacity="0.07" stroke-width="1"/><line x1="60" y1="0" x2="60" y2="900" stroke="#FF6B35" stroke-opacity="0.07" stroke-width="1"/><line x1="120" y1="0" x2="120" y2="900" stroke="#FF6B35" stroke-opacity="0.07" stroke-width="1"/><line x1="180" y1="0" x2="180" y2="900" stroke="#FF6B35" stroke-opacity="0.07" stroke-width="1"/><line x1="240" y1="0" x2="240" y2="900" stroke="#FF6B35" stroke-opacity="0.07" stroke-width="1"/><line x1="300" y1="0" x2="300" y2="900" stroke="#FF6B35" stroke-opacity="0.07" stroke-width="1"/><line x1="360" y1="0" x2="360" y2="900" stroke="#FF6B35" stroke-opacity="0.07" stroke-width="1"/><line x1="420" y1="0" x2="420" y2="900" stroke="#FF6B35" stroke-opacity="0.07" stroke-width="1"/><line x1="480" y1="0" x2="480" y2="900" stroke="#FF6B35" stroke-opacity="0.07" stroke-width="1"/><line x1="540" y1="0" x2="540" y2="900" stroke="#FF6B35" stroke-opacity="0.07" stroke-width="1"/><line x1="600" y1="0" x2="600" y2="900" stroke="#FF6B35" stroke-opacity="0.07" stroke-width="1"/><line x1="660" y1="0" x2="660" y2="900" stroke="#FF6B35" stroke-opacity="0.07" stroke-width="1"/><line x1="720" y1="0" x2="720" y2="900" stroke="#FF6B35" stroke-opacity="0.07" stroke-width="1"/><line x1="780" y1="0" x2="780" y2="900" stroke="#FF6B35" stroke-opacity="0.07" stroke-width="1"/><line x1="840" y1="0" x2="840" y2="900" stroke="#FF6B35" stroke-opacity="0.07" stroke-width="1"/><line x1="900" y1="0" x2="900" y2="900" stroke="#FF6B35" stroke-opacity="0.07" stroke-width="1"/><line x1="960" y1="0" x2="960" y2="900" stroke="#FF6B35" stroke-opacity="0.07" stroke-width="1"/><line x1="1020" y1="0" x2="1020" y2="900" stroke="#FF6B35" stroke-opacity="0.07" stroke-width="1"/><line x1="1080" y1="0" x2="1080" y2="900" stroke="#FF6B35" stroke-opacity="0.07" stroke-width="1"/><line x1="1140" y1="0" x2="1140" y2="900" stroke="#FF6B35" stroke-opacity="0.07" stroke-width="1"/><line x1="0" y1="0" x2="1200" y2="0" stroke="#FF6B35" stroke-opacity="0.07" stroke-width="1"/><line x1="0" y1="60" x2="1200" y2="60" stroke="#FF6B35" stroke-opacity="0.07" stroke-width="1"/><line x1="0" y1="120" x2="1200" y2="120" stroke="#FF6B35" stroke-opacity="0.07" stroke-width="1"/><line x1="0" y1="180" x2="1200" y2="180" stroke="#FF6B35" stroke-opacity="0.07" stroke-width="1"/><line x1="0" y1="240" x2="1200" y2="240" stroke="#FF6B35" stroke-opacity="0.07" stroke-width="1"/><line x1="0" y1="300" x2="1200" y2="300" stroke="#FF6B35" stroke-opacity="0.07" stroke-width="1"/><line x1="0" y1="360" x2="1200" y2="360" stroke="#FF6B35" stroke-opacity="0.07" stroke-width="1"/><line x1="0" y1="420" x2="1200" y2="420" stroke="#FF6B35" stroke-opacity="0.07" stroke-width="1"/><line x1="0" y1="480" x2="1200" y2="480" stroke="#FF6B35" stroke-opacity="0.07" stroke-width="1"/><line x1="0" y1="540" x2="1200" y2="540" stroke="#FF6B35" stroke-opacity="0.07" stroke-width="1"/><line x1="0" y1="600" x2="1200" y2="600" stroke="#FF6B35" stroke-opacity="0.07" stroke-width="1"/><line x1="0" y1="660" x2="1200" y2="660" stroke="#FF6B35" stroke-opacity="0.07" stroke-width="1"/><line x1="0" y1="720" x2="1200" y2="720" stroke="#FF6B35" stroke-opacity="0.07" stroke-width="1"/><line x1="0" y1="780" x2="1200" y2="780" stroke="#FF6B35" stroke-opacity="0.07" stroke-width="1"/><line x1="0" y1="840" x2="1200" y2="840" stroke="#FF6B35" stroke-opacity="0.07" stroke-width="1"/>
+    <ellipse cx="620" cy="450" rx="360" ry="300" fill="url(#glow)" opacity="0.2" filter="url(#blurLg)"/>
+    <g fill="none" stroke="#FF6B35" stroke-opacity="0.65" stroke-width="1.4">
+      <path d="M600 140 L860 280 L860 640 L600 780 L340 640 L340 280 Z"/>
+      <path d="M600 140 L600 460 L860 280 M600 460 L340 280 M600 460 L600 780"/>
+      <path d="M340 280 L600 460 L860 280 M340 640 L600 460 L860 640"/>
+      <path d="M470 210 L730 350 L730 570 L470 710 L470 210"/>
+    </g>
+    <g fill="#FF9A5A">
+      <circle cx="600" cy="140" r="4"/><circle cx="860" cy="280" r="4"/><circle cx="860" cy="640" r="4"/>
+      <circle cx="600" cy="780" r="4"/><circle cx="340" cy="640" r="4"/><circle cx="340" cy="280" r="4"/>
+      <circle cx="600" cy="460" r="5"/>
+    </g>
+    <path d="M600 140 L860 280 L860 640 L600 780 Z" fill="url(#monoDark)" opacity="0.35"/>
+    
+    <rect width="1200" height="900" fill="url(#vignette)"/>
+  </g>
+</svg>
