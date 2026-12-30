@@ -13,23 +13,28 @@ const LINKS = [
 
 const BUILD_YEAR = new Date().getFullYear()
 
-export function Footer() {
-  const year = BUILD_YEAR
+interface FooterProps {
+  onNavigate: (target: string) => void
+}
+
+export function Footer({ onNavigate }: FooterProps) {
   return (
-    <footer className="border-t border-white/10 bg-ink">
-      <div className="section-container py-14 sm:py-20">
-        <div className="grid gap-12 md:grid-cols-[1.3fr_1fr_1fr]">
+    <footer className="relative overflow-hidden border-t border-white/10 bg-void">
+      <div className="section-container py-16 sm:py-24">
+        <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <a href="#top" className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
+            <button
+              type="button"
+              onClick={() => onNavigate('#top')}
+              className="font-display text-3xl font-extrabold uppercase tracking-tight sm:text-4xl"
+            >
               {site.brand.name}
               <span className="text-accent">.</span>
-            </a>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
+            </button>
+            <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted">
               {site.brand.subtitle}. {site.brand.intro}
             </p>
-            <p className="label-mono mt-6 text-[10px] text-white/40">
-              {site.brand.status}
-            </p>
+            <p className="label-mono mt-6 text-[10px] text-white/40">{site.brand.status}</p>
           </div>
 
           <div>
@@ -37,12 +42,13 @@ export function Footer() {
             <ul className="space-y-3">
               {LINKS.map((link) => (
                 <li key={link.id}>
-                  <a
-                    href={`#${link.id}`}
+                  <button
+                    type="button"
+                    onClick={() => onNavigate(`#${link.id}`)}
                     className="text-sm text-muted transition-colors hover:text-accent"
                   >
                     {link.label}
-                  </a>
+                  </button>
                 </li>
               ))}
             </ul>
@@ -70,8 +76,14 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 text-[11px] text-white/40 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} {site.brand.name}. All rights reserved.</p>
+        <div className="mt-16 overflow-hidden border-t border-white/10 pt-6">
+          <p className="select-none font-display text-[clamp(3rem,14vw,12rem)] font-extrabold uppercase leading-[0.85] tracking-[-0.06em] text-stroke">
+            {site.brand.name}
+          </p>
+        </div>
+
+        <div className="mt-8 flex flex-col gap-3 text-[11px] text-white/40 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {BUILD_YEAR} {site.brand.name}. All rights reserved.</p>
           <p>{site.footerNote}</p>
         </div>
       </div>

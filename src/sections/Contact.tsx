@@ -33,8 +33,12 @@ export function Contact() {
       <div className="section-container relative z-10">
         <div className="mx-auto max-w-4xl text-center">
           <Reveal>
-            <p className="eyebrow mb-6">06 / Contact</p>
-            <h2 className="font-display text-[clamp(2.5rem,7.5vw,6rem)] font-extrabold uppercase leading-[0.98] tracking-[-0.04em]">
+            <div className="mb-6 flex items-center justify-center gap-4">
+              <span className="h-px w-10 bg-accent/70" />
+              <p className="eyebrow">06 / Contact</p>
+              <span className="h-px w-10 bg-accent/70" />
+            </div>
+            <h2 className="font-display text-[clamp(2.5rem,7.5vw,6.5rem)] font-extrabold uppercase leading-[0.94] tracking-[-0.05em]">
               HAVE A PROJECT <span className="text-accent">IN MIND?</span>
             </h2>
             <p className="mx-auto mt-7 max-w-xl text-base leading-relaxed text-muted sm:text-lg">

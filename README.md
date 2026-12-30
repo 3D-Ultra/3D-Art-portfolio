@@ -1,8 +1,8 @@
-# NILANSHU — 3D Artist Portfolio
+# NILANSHU — Imagination Built in 3D
 
-A cinematic, dark-mode personal portfolio built with **React + Vite + TypeScript + Tailwind CSS + Framer Motion + Lucide**. Designed as an art-directed studio site for an upcoming 3D artist, with every piece of placeholder artwork and personal data centralised for painless replacement.
+A cinematic, art-directed portfolio for **NILANSHU — 3D Artist / Digital Creator / Visual Storyteller**, built with **React + Vite + TypeScript + Tailwind CSS + Framer Motion**.
 
-> **Note:** All project cards and the showreel are explicitly marked as **demo concepts / placeholders**. No professional experience, clients, awards, skill percentages, email address or social profile URLs have been invented.
+> **Important — demonstration content:** Every project card, render, poster and breakdown shown out of the box is explicitly labelled **Demo Concept / Demo Artwork**. None of these are presented as finished personal projects, clients, awards, skill percentages or professional experience. Replace them with your own Blender work whenever you're ready.
 
 ---
 
@@ -10,152 +10,200 @@ A cinematic, dark-mode personal portfolio built with **React + Vite + TypeScript
 
 ```bash
 npm install
-npm run dev
-```
-
-Open the local URL shown in the terminal (normally `http://localhost:5173/`).
-
-### Production build & preview
-
-```bash
+npm run dev        # http://localhost:5173/
 npm run build      # type-check + production bundle in dist/
 npm run preview    # serve the built site locally
 npm run lint       # static checks
 ```
 
----
+**Helper scripts for your artwork:**
 
-## Where to edit everything
-
-| What | File |
-| --- | --- |
-| Name, headline, bio, interests, journey, software, skills, process, showreel URL, email, socials | `src/data/site.ts` |
-| Projects, categories, thumbnails, galleries, descriptions | `src/data/projects.ts` |
-| Placeholder artwork | `public/images/` |
-| Showreel video | `public/videos/` |
-| Favicon, 404 page, robots, sitemap | `public/` |
-| Colours & typography | `src/styles/index.css` (`@theme`) |
-
-You do **not** need to touch any React component to personalise the site.
-
----
-
-## 1. Edit personal information
-
-Open `src/data/site.ts`:
-
-```ts
-export const site = {
-  brand: {
-    name: 'NILANSHU',
-    subtitle: '3D Artist | Visual Creator | Blender Enthusiast',
-    intro: 'Turning imagination into immersive visual experiences.',
-    // ...
-  },
-  email: '', // <- set your real email, e.g. 'hello@yourdomain.com'
-  // ...
-}
+```bash
+npm run optimize:art   # converts PNG/JPG renders in public/projects/ to WebP + AVIF + blur placeholders
+npm run art:build      # regenerates the included demonstration WebP/AVIF plates from SVG masters
 ```
 
-- `about.lead` — your main introduction paragraph.
-- `about.interests`, `about.journey`, `skills`, `software`, `process` — all editable arrays.
-- `about.portrait` — path to your own portrait/studio image.
+---
 
-Until you set `email` or a social URL, the corresponding control shows an honest, clickable *"add your link"* state with instructions instead of a broken or invented link.
+## Where everything lives
+
+You do **not** need to edit any React component to add your work or personalise the site.
+
+| What | File / folder |
+| --- | --- |
+| **All project data** (titles, descriptions, images, video, links, software, year, role) | `src/data/projects.ts` |
+| **Your project folders** (cover, renders, animation) | `public/projects/<project-slug>/` |
+| Name, hero headline, intro, bio, interests, skills, software, process, showreel, email, socials | `src/data/site.ts` |
+| Site-wide artwork (hero, intro plate, showreel poster) | `public/images/` |
+| Colours, fonts, grain, animation utilities | `src/styles/index.css` |
+| Deployment workflow | `.github/workflows/deploy.yml` |
+| One-click artwork optimisation | `scripts/optimize-renders.mjs` |
 
 ---
 
-## 2. Add your Blender renders
+## 1. Add your own Blender project (step by step)
 
-1. Export your renders from Blender (WebP or JPG recommended, ~1600×1200 or 1920×1080).
-2. Put them in `public/images/` — e.g. `public/images/my-environment.webp`.
-3. In `src/data/projects.ts`, add or edit a project:
+### Step 1 — Create a folder for the project
+
+Use a short, URL-safe slug (letters, numbers, hyphens). This slug becomes the project's detail URL: `#/project/<slug>`.
+
+```text
+public/
+  projects/
+    my-first-render/
+      cover.webp
+      cover.avif              ← optional, smaller alternative
+      cover.blur.webp         ← optional, tiny blur-up placeholder
+      render-01.webp
+      render-02.webp
+      animation.mp4           ← optional turntable / animation
+    another-project/
+      cover.webp
+      render-01.webp
+```
+
+**Recommended specs**
+
+| Asset | Recommendation |
+| --- | --- |
+| Cover image | 1600–2000 px wide, WebP quality ~82 or AVIF quality ~55, under ~400 KB |
+| Gallery renders | 1400–1800 px wide, WebP or AVIF |
+| Animation | H.264 MP4 (or WebM), 1080p, a few seconds to a few minutes |
+| Aspect ratios | Any — the gallery adapts via the `layout` field |
+
+**Fastest way to optimise exports:** save your Blender renders as PNG/JPG inside `public/projects/my-first-render/`, then run `npm run optimize:art`. It creates `.webp`, `.avif` and `.blur.webp` automatically while keeping your originals. You can also target a single file: `node scripts/optimize-renders.mjs public/projects/my-first-render/cover.png`.
+
+### Step 2 — Duplicate the example entry in `src/data/projects.ts`
+
+At the bottom of `src/data/projects.ts` is an exported `EXAMPLE_PROJECT` template. Copy the object into the `projects` array near the top of the file and fill in your details:
 
 ```ts
 {
-  id: 'my-environment',
-  title: 'Neon Foundry',
-  category: 'Environment Design',
-  description: 'A short line shown on the card.',
-  story: 'A longer breakdown shown inside the detail view.',
-  thumbnail: '/images/my-environment.webp',
+  id: 'my-first-render',                    // MUST match the folder name
+  title: 'My First Render',
+  category: 'Environment Design',           // see categories below
+  description: 'A short hook shown on the gallery card.',
+  story: 'A detailed breakdown of the idea, modelling, materials, lighting and render.',
+  cover: '/projects/my-first-render/cover.webp',
+  coverAvif: '/projects/my-first-render/cover.avif',       // optional
+  coverBlur: '/projects/my-first-render/cover.blur.webp',  // optional
   gallery: [
-    { src: '/images/my-environment.webp', alt: 'Final render', caption: '01 — Final render' },
-    { src: '/images/my-environment-wireframe.webp', alt: 'Wireframe', caption: '02 — Geometry pass' },
+    {
+      src: '/projects/my-first-render/render-01.webp',
+      avif: '/projects/my-first-render/render-01.avif',    // optional
+      blur: '/projects/my-first-render/render-01.blur.webp', // optional
+      alt: 'Describe what is visible in the render',
+      caption: '01 — Final render',
+    },
   ],
-  tools: ['Blender', 'Cycles'],
-  type: 'Personal Project',
-  // omit `isDemo` so the DEMO CONCEPT badge disappears
+  videoUrl: '/projects/my-first-render/animation.mp4',     // optional
+  videoPoster: '/projects/my-first-render/cover.webp',     // optional
+  year: 2026,
+  software: ['Blender', 'Cycles'],
+  role: 'Modelling, Texturing, Lighting & Rendering',
+  externalLink: 'https://...',                             // optional
+  artstationUrl: 'https://www.artstation.com/...',         // optional
+  sketchfabUrl: 'https://sketchfab.com/...',               // optional
+  youtubeUrl: 'https://www.youtube.com/watch?v=...',       // optional
+  process: [                                               // optional case-study breakdown
+    { number: '01', title: 'Concept', description: 'References and mood.' },
+    { number: '02', title: 'Build', description: 'Modelling and shading.' },
+    { number: '03', title: 'Final Frame', description: 'Lighting and render.' },
+  ],
+  // isDemo: true,   // REMOVE this line — it is only for demonstration projects!
+  layout: 'wide',    // 'wide' | 'tall' | 'square' | 'cinema'
 }
 ```
 
-4. The gallery, category filters, counts and detail modal all update automatically.
+### Step 3 — Save and refresh
 
-**Placeholder artwork:** the included `.svg` concept plates in `public/images/` can simply be overwritten with same-named `.webp`/`.jpg` files (update the paths in `src/data/projects.ts` and `src/data/site.ts`). To regenerate the original placeholder plates, run `python scripts/generate_art.py`.
+The gallery, category counts, filters, case-study route, fullscreen image lightbox, previous/next navigation and contact links all update automatically.
 
-> Tip: keep files under ~400 KB each. The gallery lazy-loads images below the fold.
+**Fields at a glance**
+
+| Field | Required | Notes |
+| --- | --- | --- |
+| `id` | Yes | URL-safe slug matching the folder in `public/projects/` |
+| `title`, `category`, `description`, `story` | Yes | Card hook vs. detailed case-study text |
+| `cover` | Yes | Main card and hero image |
+| `gallery` | Yes | Array of `{ src, alt, caption, avif?, blur? }` |
+| `year`, `software`, `role` | Yes | Shown in the case-study metadata bar |
+| `videoUrl` | No | Local `.mp4`/`.webm`, YouTube or Vimeo URL |
+| `externalLink`, `artstationUrl`, `sketchfabUrl`, `youtubeUrl` | No | Only configured links are displayed |
+| `process` | No | Project-specific creative breakdown; falls back to general workflow |
+| `isDemo` | Demo only | Shows the "Demo Concept" badge; remove for your own work |
+| `layout` | No | Aspect hint: `wide` (16:10), `tall` (4:5), `square` (5:4), `cinema` (21:10) |
+
+### Categories
+
+Valid values for `category`: `3D Modelling`, `Character Art`, `Environment Design`, `Animation`, `Product Visualization`, `VFX`. The `All` filter is generated automatically from `CATEGORIES` in `src/data/projects.ts`.
 
 ---
 
-## 3. Add an animation showreel
+## 2. Add your showreel
 
-Put your final video in `public/videos/showreel.mp4`, then set in `src/data/site.ts`:
+In `src/data/site.ts`, set `site.showreel.videoUrl` to any of:
 
 ```ts
-showreel: {
-  videoUrl: '/videos/showreel.mp4',
-  poster: '/images/showreel-poster.webp', // optional custom poster
-  // ...
-}
+videoUrl: '/videos/showreel.mp4',                       // local file in public/videos/
+videoUrl: 'https://www.youtube.com/watch?v=VIDEO_ID',   // YouTube (privacy-enhanced embed)
+videoUrl: 'https://youtu.be/VIDEO_ID',                  // short YouTube link
+videoUrl: 'https://vimeo.com/123456789',                // Vimeo
 ```
 
-External URLs are also supported — YouTube (`youtube.com/watch?v=...`, `youtu.be/...`), Vimeo, or a direct `.mp4`/`.webm` link. Leaving `videoUrl: ''` displays a working cinematic "Showreel Coming Soon" preview.
+Optionally set `poster`, `posterAvif` and `posterBlur` to a custom thumbnail (defaults to `/images/showreel-poster.webp`). Clicking the showreel opens a fullscreen-capable player; leaving `videoUrl: ''` shows an honest "Showreel Coming Soon" state.
+
+Animations can also live on individual projects via `videoUrl` on a project entry.
 
 ---
 
-## 4. Change social links
+## 3. Edit personal details
 
-In `src/data/site.ts`, fill in the real URLs (including `https://`):
+Open `src/data/site.ts`:
 
-```ts
-socials: {
-  github: { id: 'github', label: 'GitHub', href: 'https://github.com/your-username' },
-  artstation: { id: 'artstation', label: 'ArtStation', href: 'https://www.artstation.com/your-username' },
-  instagram: { ... },
-  youtube: { ... },
-}
+- `brand.name`, `brand.headlineLineOne`, `brand.headlineLineTwo`, `brand.subtitle`, `brand.intro`
+- `introSection.heading`, `introSection.lead`, `introSection.secondary`, `introSection.artwork`
+- `about.lead`, `about.secondary`, `about.interests`, `about.journey`, `about.portrait`
+- `skills`, `software`, `process`
+- `email` — set your real address to activate direct mail + copy button
+- `socials` — set real GitHub, ArtStation, Instagram and YouTube URLs
+
+Until `email` or a social URL is configured, the site shows an honest interactive "add your link" state rather than a broken or invented URL.
+
+---
+
+## 4. Deployment (GitHub Pages)
+
+The existing repository is **`3D-Ultra/3D-Art-portfolio`**, published at **`https://3d-ultra.github.io/3D-Art-portfolio/`**.
+
+- `vite.config.ts` sets the production base path to `/3D-Art-portfolio/` (override with `VITE_BASE_PATH` if you ever move hosts).
+- `.github/workflows/deploy.yml` builds and publishes `dist/` on every push to `main`.
+- `public/.nojekyll` and `public/404.html` are configured for the same base path.
+- **Internal navigation uses hash routes** (`#/project/<slug>`, `#work`, `#about`, …) so project detail pages load correctly even after refreshing on GitHub Pages, with no server rewrite rules needed.
+- `src/utils/assets.ts` (`asset()`) prefixes all `public/` paths with the base path automatically — keep writing simple paths like `/projects/my-render/cover.webp` in your data files.
+
+To verify the production build locally with the exact GitHub Pages path:
+
+```bash
+npm run build
+npm run preview -- --base /3D-Art-portfolio/
+# open http://localhost:4173/3D-Art-portfolio/
 ```
-
-Links open in a new tab with `rel="noopener noreferrer"`.
-
----
-
-## 5. Update project categories
-
-`CATEGORIES` in `src/data/projects.ts` drives the filter bar. To add a category, add it to the `ProjectCategory` union and the `CATEGORIES` array, then use it on a project.
-
----
-
-## Deployment (GitHub Pages)
-
-The site includes `.github/workflows/deploy.yml`, which builds and publishes `dist/` automatically on every push to `main`.
-
-1. Create a GitHub repository and push this folder.
-2. In the repository: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. `vite.config.ts` sets the production base path to `/nilanshu-portfolio/`. If your repository has a different name, either rename the repo or update the base path (or set the `VITE_BASE_PATH` environment variable in the workflow).
-4. Every push to `main` will run the workflow and publish to `https://<username>.github.io/<repo>/`.
-
-To use a custom domain later, add a `CNAME` file in `public/` and set `VITE_BASE_PATH` to `/`.
 
 ---
 
 ## Testing
 
-`scripts/smoke-test.mjs` uses `playwright-core` with a local Chrome installation to check console errors, lazy-loaded images, category filters, modals, process tabs, mobile navigation, horizontal overflow and the 404 view:
+`scripts/smoke-test.mjs` uses `playwright-core` with local Chrome to check console errors, broken images, every navigation item, category filters, project case-study routes (including refresh), the image lightbox, showreel modal, process tabs, mobile navigation, overflow and the 404 view:
 
 ```bash
 npm run dev
 node scripts/smoke-test.mjs
+
+# or test the production build at the GitHub Pages base path:
+npm run build
+npm run preview -- --base /3D-Art-portfolio/
+TEST_URL=http://localhost:4173/3D-Art-portfolio/ node scripts/smoke-test.mjs
 ```
 
 Screenshots are written to `test-screenshots/` (gitignored).
@@ -164,7 +212,7 @@ Screenshots are written to `test-screenshots/` (gitignored).
 
 ## Accessibility & performance
 
-- Semantic HTML landmarks, skip-to-content link, focus-visible outlines, ARIA roles on tabs/dialogs/filters, Escape-to-close modals and keyboard image navigation.
+- Semantic landmarks, skip-to-content link, focus-visible outlines, ARIA roles on filters/tabs/dialogs, Escape and arrow-key navigation in dialogs.
 - `prefers-reduced-motion` disables animated transitions, parallax, the custom cursor and the loading screen.
-- Lazy-loaded gallery images, small SVG placeholder plates, no heavy 3D runtime dependencies.
-- Custom `404.html` and SEO/social metadata in `index.html`.
+- AVIF + WebP `<picture>` sources, tiny blur-up placeholders, lazy-loaded gallery images, metadata-only video preloading.
+- Custom cursor only on fine-pointer desktop devices; no heavy Three.js runtime — atmosphere is achieved with optimised artwork, CSS gradients and Framer Motion for a fast first load.

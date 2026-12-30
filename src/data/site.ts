@@ -34,11 +34,25 @@ export const site = {
   brand: {
     name: 'NILANSHU',
     monogram: 'N.',
-    headline: 'CRAFTING WORLDS IN 3D.',
-    subtitle: '3D Artist | Visual Creator | Blender Enthusiast',
+    headlineLineOne: 'IMAGINATION',
+    headlineLineTwo: 'BUILT IN 3D.',
+    headline: 'IMAGINATION BUILT IN 3D.',
+    subtitle: '3D Artist / Digital Creator / Visual Storyteller',
     intro: 'Turning imagination into immersive visual experiences.',
     location: 'Independent 3D Artist',
     status: 'Open to learning, collaborating & creating',
+  },
+
+  introSection: {
+    eyebrow: '01 / Introduction',
+    heading: 'BEYOND THE IMAGINATION.',
+    lead: "I'm an aspiring 3D artist passionate about building immersive worlds, creating detailed models and bringing ideas to life through 3D art.",
+    secondary:
+      'Every project is an exploration — of form, light, mood and the small details that make a digital world feel alive. My focus is on growing a body of original work rooted in craft, curiosity and cinematic composition.',
+    artwork: '/images/intro-art.webp',
+    artworkAvif: '/images/intro-art.avif',
+    artworkBlur: '/images/intro-art.blur.webp',
+    artworkCaption: 'Light, form & atmosphere — visual direction study (demo artwork)',
   },
 
   /**
@@ -81,7 +95,9 @@ export const site = {
     lead: "I'm an aspiring 3D artist passionate about creating immersive environments, detailed 3D models and cinematic visual experiences. I enjoy experimenting with modelling, materials, lighting, animation and visual storytelling. I'm constantly learning and pushing my creative boundaries.",
     secondary:
       'Every project is an exploration — of form, light, mood and the small details that make a digital world feel alive. My focus is on growing a body of original work rooted in craft, curiosity and cinematic composition.',
-    portrait: '/images/profile.svg',
+    portrait: '/images/profile.webp',
+    portraitAvif: '/images/profile.avif',
+    portraitBlur: '/images/profile.blur.webp',
     portraitAlt: 'Atmospheric 3D studio portrait placeholder representing Nilanshu',
     interests: [
       '3D Modelling',
@@ -121,13 +137,12 @@ export const site = {
   skills: [
     '3D Modelling',
     'Sculpting',
-    'UV Unwrapping',
     'Texturing',
     'Lighting',
     'Rendering',
     'Animation',
     'Environment Design',
-    'Visual Effects',
+    'VFX',
   ],
 
   software: [
@@ -187,6 +202,13 @@ export const site = {
     },
   ] satisfies ProcessStep[],
 
+  heroArt: {
+    image: '/images/hero.webp',
+    avif: '/images/hero.avif',
+    blur: '/images/hero.blur.webp',
+    alt: 'Cinematic 3D monolith lit by a warm amber shaft — demonstration artwork',
+  },
+
   showreel: {
     /**
      * ADD YOUR SHOWREEL HERE.
@@ -197,7 +219,9 @@ export const site = {
      * Leave '' to display the animated placeholder preview.
      */
     videoUrl: '',
-    poster: '/images/showreel-poster.svg',
+    poster: '/images/showreel-poster.webp',
+    posterAvif: '/images/showreel-poster.avif',
+    posterBlur: '/images/showreel-poster.blur.webp',
     title: 'ANIMATION & VISUAL REEL',
     caption: 'A curated look at motion, lighting and world-building experiments.',
     placeholderNote: 'Demo preview — replace with your own animation showreel in src/data/site.ts',

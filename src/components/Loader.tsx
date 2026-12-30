@@ -71,13 +71,15 @@ export function Loader({ onComplete }: { onComplete?: () => void }) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             >
-              CRAFTING <span className="text-accent">WORLDS</span>
+              IMAGINATION
+              <br />
+              <span className="text-accent">BUILT IN 3D.</span>
             </motion.p>
           </div>
 
           <div>
             <div className="mb-3 flex items-end justify-between">
-              <span className="label-mono text-muted">3D Artist · Visual Creator</span>
+              <span className="label-mono text-muted">{site.brand.subtitle}</span>
               <span className="font-mono text-sm text-accent">{String(progress).padStart(3, '0')}%</span>
             </div>
             <div className="h-px w-full bg-white/15">

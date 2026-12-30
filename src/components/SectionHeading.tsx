@@ -6,6 +6,7 @@ interface SectionHeadingProps {
   description?: string
   align?: 'left' | 'center'
   accentWord?: string
+  index?: string
 }
 
 export function SectionHeading({
@@ -14,17 +15,19 @@ export function SectionHeading({
   description,
   align = 'left',
   accentWord,
+  index,
 }: SectionHeadingProps) {
   const parts = accentWord ? title.split(accentWord) : null
+  const centered = align === 'center'
+
   return (
-    <Reveal className={align === 'center' ? 'text-center mx-auto max-w-3xl' : 'max-w-3xl'}>
-      <p className="eyebrow mb-5 flex items-center gap-3">
-        {align === 'center' && <span className="hidden sm:inline-block h-px w-8 bg-accent/60" />}
-        {eyebrow}
-        {align === 'center' && <span className="hidden sm:inline-block h-px w-8 bg-accent/60" />}
-        {align === 'left' && <span className="h-px w-10 bg-accent/60 inline-block" />}
-      </p>
-      <h2 className="font-display text-[clamp(2rem,5.2vw,4.25rem)] font-extrabold leading-[1.04] uppercase">
+    <Reveal className={centered ? 'mx-auto max-w-4xl text-center' : 'max-w-4xl'}>
+      <div className={`flex items-center gap-4 ${centered ? 'justify-center' : ''}`}>
+        <span className="h-px w-10 bg-accent/70" />
+        <p className="eyebrow">{eyebrow}</p>
+        {index && <span className="label-mono text-[10px] text-white/30">/ {index}</span>}
+      </div>
+      <h2 className="mt-6 font-display text-[clamp(2.25rem,6vw,5.25rem)] font-extrabold uppercase leading-[0.98] tracking-[-0.045em]">
         {parts && parts.length === 2 ? (
           <>
             {parts[0]}
@@ -36,7 +39,7 @@ export function SectionHeading({
         )}
       </h2>
       {description && (
-        <p className="mt-6 max-w-2xl text-[0.98rem] leading-relaxed text-muted sm:text-base">
+        <p className={`mt-7 max-w-2xl text-base leading-[1.75] text-muted ${centered ? 'mx-auto' : ''}`}>
           {description}
         </p>
       )}

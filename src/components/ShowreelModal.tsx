@@ -1,10 +1,9 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { Film, X } from 'lucide-react'
+import { X } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { site } from '../data/site'
 import { useLockBodyScroll } from '../hooks/useLockBodyScroll'
-import { asset } from '../utils/assets'
-import { resolveShowreelSource } from '../utils/video'
+import { VideoPlayer } from './VideoPlayer'
 
 interface ShowreelModalProps {
   open: boolean
@@ -29,13 +28,11 @@ export function ShowreelModal({ open, onClose }: ShowreelModalProps) {
     }
   }, [open, onClose])
 
-  const source = resolveShowreelSource(site.showreel.videoUrl)
-
   return (
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[85] flex items-center justify-center bg-ink/96 p-4 backdrop-blur-sm sm:p-8"
+          className="fixed inset-0 z-[85] flex items-center justify-center bg-void/96 p-3 backdrop-blur-sm sm:p-8"
           role="dialog"
           aria-modal="true"
           aria-labelledby="showreel-modal-title"
@@ -48,7 +45,7 @@ export function ShowreelModal({ open, onClose }: ShowreelModalProps) {
           }}
         >
           <motion.div
-            className="w-full max-w-6xl border border-white/15 bg-charcoal"
+            className="w-full max-w-7xl border border-white/15 bg-charcoal shadow-2xl shadow-black"
             initial={reduced ? false : { opacity: 0, scale: 0.96, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={reduced ? undefined : { opacity: 0, scale: 0.96, y: 16 }}
@@ -72,52 +69,12 @@ export function ShowreelModal({ open, onClose }: ShowreelModalProps) {
               </button>
             </div>
 
-            {source.type === 'none' ? (
-              <div className="relative aspect-video w-full overflow-hidden bg-ink">
-                <img
-                  src={asset(site.showreel.poster)}
-                  alt="Showreel placeholder still"
-                  className="h-full w-full object-cover opacity-45"
-                />
-                <div className="absolute inset-0 flex flex-col items-center justify-center bg-ink/55 px-6 text-center">
-                  <span className="mb-5 flex h-16 w-16 items-center justify-center rounded-full border border-accent/60 text-accent">
-                    <Film className="h-7 w-7" />
-                  </span>
-                  <p className="font-display text-2xl font-extrabold uppercase tracking-tight sm:text-4xl">
-                    Showreel Coming Soon
-                  </p>
-                  <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted">
-                    This is a cinematic placeholder. Drop your animation file into{' '}
-                    <code className="font-mono text-xs text-white/85">public/videos/showreel.mp4</code>{' '}
-                    and set{' '}
-                    <code className="font-mono text-xs text-white/85">site.showreel.videoUrl</code>{' '}
-                    in <code className="font-mono text-xs text-white/85">src/data/site.ts</code> —
-                    MP4, YouTube and Vimeo links are supported.
-                  </p>
-                </div>
-              </div>
-            ) : source.type === 'embed' ? (
-              <div className="aspect-video w-full bg-black">
-                <iframe
-                  src={source.src}
-                  title={site.showreel.title}
-                  className="h-full w-full"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
-              </div>
-            ) : (
-              <video
-                src={asset(source.src)}
-                poster={asset(site.showreel.poster)}
-                controls
-                autoPlay
-                playsInline
-                className="aspect-video w-full bg-black object-contain"
-              >
-                Your browser does not support HTML5 video.
-              </video>
-            )}
+            <VideoPlayer
+              url={site.showreel.videoUrl}
+              poster={site.showreel.poster}
+              title={site.showreel.title}
+              emptyMessage="This is a cinematic placeholder. Add your showreel file to public/videos/showreel.mp4 or paste a YouTube / Vimeo URL in site.showreel.videoUrl — MP4, YouTube and Vimeo are supported, with fullscreen playback."
+            />
           </motion.div>
         </motion.div>
       )}

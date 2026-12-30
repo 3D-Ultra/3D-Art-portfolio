@@ -2,7 +2,6 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { useState } from 'react'
 import { Reveal } from '../components/Reveal'
-import { SectionHeading } from '../components/SectionHeading'
 import { site } from '../data/site'
 
 export function Process() {
@@ -11,21 +10,48 @@ export function Process() {
   const active = site.process[activeIndex]
 
   return (
-    <section id="process" className="relative scroll-mt-20 border-t border-white/10 bg-charcoal py-24 sm:py-32">
-      <div className="section-container">
-        <SectionHeading
-          eyebrow="05 / Creative Process"
-          title="FROM IDEA TO FINAL FRAME."
-          description="A repeatable workflow that balances technical craft with atmosphere and storytelling."
-        />
+    <section id="process" className="relative scroll-mt-20 overflow-hidden border-t border-white/10 bg-charcoal py-24 sm:py-36">
+      <div
+        className="pointer-events-none absolute right-0 top-1/3 h-[500px] w-[500px] translate-x-1/3 rounded-full bg-accent/[0.06] blur-[130px]"
+        aria-hidden="true"
+      />
+      <div className="section-container relative z-10">
+        <Reveal>
+          <div className="flex items-center gap-4">
+            <span className="h-px w-10 bg-accent/70" />
+            <p className="eyebrow">05 / Creative Process</p>
+          </div>
+          <h2 className="mt-6 font-display text-[clamp(2.4rem,6.2vw,5.5rem)] font-extrabold uppercase leading-[0.96] tracking-[-0.05em]">
+            FROM IDEA TO <span className="serif-italic font-normal normal-case text-accent">final frame.</span>
+          </h2>
+          <p className="mt-6 max-w-2xl text-base leading-[1.75] text-muted">
+            A repeatable creative workflow that balances technical craft with atmosphere and visual
+            storytelling.
+          </p>
+        </Reveal>
 
-        <div className="mt-14 grid gap-10 lg:mt-20 lg:grid-cols-[1fr_0.9fr] lg:gap-16">
-          {/* Interactive step list */}
-          <div role="tablist" aria-label="Creative process steps" className="border-t border-white/10">
+        <div className="mt-16 grid gap-12 lg:mt-20 lg:grid-cols-[1fr_0.85fr] lg:gap-16">
+          {/* Interactive workflow timeline */}
+          <div role="tablist" aria-label="Creative workflow timeline" className="relative border-l border-white/15 pl-6 sm:pl-9">
+            <motion.span
+              className="absolute -left-px top-0 w-px bg-accent"
+              initial={false}
+              animate={{ height: `${((activeIndex + 1) / site.process.length) * 100}%` }}
+              transition={reduced ? { duration: 0 } : { duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              aria-hidden="true"
+            />
             {site.process.map((step, i) => {
               const isActive = i === activeIndex
               return (
-                <Reveal key={step.number} delay={i * 0.05}>
+                <div key={step.number} className="relative pb-8 last:pb-0">
+                  <span
+                    className={`absolute -left-[31px] top-2 flex h-3 w-3 items-center justify-center rounded-full border transition-all sm:-left-[43px] ${
+                      isActive
+                        ? 'border-accent bg-accent shadow-[0_0_18px_rgba(255,106,43,0.65)]'
+                        : 'border-white/30 bg-void'
+                    }`}
+                    aria-hidden="true"
+                  />
                   <button
                     type="button"
                     role="tab"
@@ -34,17 +60,10 @@ export function Process() {
                     aria-controls="process-panel"
                     onClick={() => setActiveIndex(i)}
                     onMouseEnter={() => setActiveIndex(i)}
-                    className={`group relative flex w-full items-start gap-5 border-b border-white/10 py-5 text-left transition-colors sm:gap-7 sm:py-6 ${
+                    className={`group flex w-full items-start gap-5 text-left transition-colors ${
                       isActive ? 'text-white' : 'text-muted hover:text-white'
                     }`}
                   >
-                    {isActive && (
-                      <motion.span
-                        layoutId="process-active-bar"
-                        className="absolute -bottom-px left-0 h-px w-full bg-accent"
-                        transition={{ type: 'spring', stiffness: 320, damping: 32 }}
-                      />
-                    )}
                     <span
                       className={`font-mono text-xs tracking-widest transition-colors ${
                         isActive ? 'text-accent' : 'text-white/35 group-hover:text-accent/70'
@@ -52,7 +71,7 @@ export function Process() {
                     >
                       {step.number}
                     </span>
-                    <span className="flex-1">
+                    <span className="flex-1 border-b border-white/10 pb-6">
                       <span className="font-display text-xl font-bold uppercase tracking-tight sm:text-2xl">
                         {step.title}
                       </span>
@@ -62,26 +81,27 @@ export function Process() {
                     </span>
                     <ArrowUpRight
                       className={`mt-1 h-4 w-4 shrink-0 transition-all duration-300 ${
-                        isActive ? 'text-accent' : 'text-white/25 group-hover:translate-x-0.5 group-hover:-translate-y-0.5'
+                        isActive
+                          ? 'text-accent'
+                          : 'text-white/25 group-hover:translate-x-0.5 group-hover:-translate-y-0.5'
                       }`}
                     />
                   </button>
-                </Reveal>
+                </div>
               )
             })}
           </div>
 
-          {/* Active visual panel */}
+          {/* Active stage panel */}
           <div className="lg:sticky lg:top-28 lg:self-start">
             <Reveal delay={0.1}>
               <div
                 id="process-panel"
                 role="tabpanel"
                 aria-labelledby={`process-tab-${activeIndex}`}
-                className="relative min-h-[340px] overflow-hidden border border-white/15 bg-ink p-7 sm:min-h-[420px] sm:p-10"
+                className="relative min-h-[360px] overflow-hidden border border-white/15 bg-void p-7 sm:min-h-[440px] sm:p-10"
               >
-                {/* Architectural background motif */}
-                <div className="pointer-events-none absolute inset-0 opacity-40" aria-hidden="true">
+                <div className="pointer-events-none absolute inset-0 opacity-45" aria-hidden="true">
                   <div className="absolute -right-16 -top-16 h-72 w-72 rounded-full bg-accent/10 blur-[80px]" />
                   <div
                     className="absolute inset-0"
@@ -103,7 +123,7 @@ export function Process() {
                     className="relative z-10 flex h-full flex-col justify-between"
                   >
                     <div>
-                      <span className="font-display text-[clamp(5rem,12vw,9rem)] font-extrabold leading-none text-outline-accent">
+                      <span className="font-display text-[clamp(5rem,12vw,9rem)] font-extrabold leading-none text-stroke-accent">
                         {active.number}
                       </span>
                       <p className="eyebrow mt-3">Stage {active.number} of 06</p>
@@ -124,7 +144,6 @@ export function Process() {
                   </motion.div>
                 </AnimatePresence>
 
-                {/* Step indicators */}
                 <div className="absolute bottom-5 right-6 z-10 flex gap-1.5" aria-hidden="true">
                   {site.process.map((step, i) => (
                     <span

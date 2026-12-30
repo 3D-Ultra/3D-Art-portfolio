@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 export function Cursor() {
   const reduced = useReducedMotion()
   const [enabled, setEnabled] = useState(false)
-  const [hovering, setHovering] = useState(false)
+  const [mode, setMode] = useState<'idle' | 'hover' | 'view'>('idle')
   const [visible, setVisible] = useState(false)
 
   const x = useMotionValue(-100)
@@ -28,7 +28,13 @@ export function Cursor() {
       y.set(e.clientY)
       setVisible(true)
       const target = e.target as HTMLElement | null
-      setHovering(Boolean(target?.closest('a, button, [data-cursor="hover"], input, textarea')))
+      setMode(
+        target?.closest('[data-cursor="view"]')
+          ? 'view'
+          : target?.closest('a, button, [data-cursor="hover"], input, textarea')
+            ? 'hover'
+            : 'idle',
+      )
     }
     const onLeave = () => setVisible(false)
 
@@ -42,18 +48,29 @@ export function Cursor() {
 
   if (!enabled) return null
 
+  const size = mode === 'view' ? 76 : mode === 'hover' ? 44 : 28
+
   return (
     <div className="custom-cursor pointer-events-none fixed inset-0 z-[90]" aria-hidden="true">
       <motion.div
         className="fixed left-0 top-0 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent"
-        style={{ x, y, opacity: visible ? 1 : 0 }}
+        style={{ x, y, opacity: visible && mode !== 'view' ? 1 : 0 }}
       />
       <motion.div
-        className="fixed left-0 top-0 -translate-x-1/2 -translate-y-1/2 rounded-full border border-accent/60"
+        className="fixed left-0 top-0 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-accent/60"
         style={{ x: ringX, y: ringY, opacity: visible ? 1 : 0 }}
-        animate={{ width: hovering ? 44 : 28, height: hovering ? 44 : 28, borderColor: hovering ? 'rgba(255,107,53,0.95)' : 'rgba(255,107,53,0.4)' }}
+        animate={{
+          width: size,
+          height: size,
+          backgroundColor: mode === 'view' ? 'rgba(255,106,43,0.92)' : 'rgba(255,106,43,0)',
+          borderColor: mode === 'idle' ? 'rgba(255,106,43,0.4)' : 'rgba(255,106,43,0.95)',
+        }}
         transition={{ duration: 0.22, ease: 'easeOut' }}
-      />
+      >
+        {mode === 'view' && (
+          <span className="font-mono text-[9px] font-semibold tracking-[0.18em] text-ink">VIEW</span>
+        )}
+      </motion.div>
     </div>
   )
 }

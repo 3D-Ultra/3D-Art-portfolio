@@ -1,59 +1,63 @@
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { ArrowDown, ArrowRight, Palette } from 'lucide-react'
+import { ArrowDown, ArrowRight, Play } from 'lucide-react'
 import { useRef } from 'react'
-import { ConfigurableLink } from '../components/ConfigurableLink'
-import { GitHubIcon } from '../components/Icons'
+import { Picture } from '../components/Picture'
 import { site } from '../data/site'
-import { asset } from '../utils/assets'
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
-export function Hero() {
+interface HeroProps {
+  onExplore: () => void
+  onShowreel: () => void
+}
+
+export function Hero({ onExplore, onShowreel }: HeroProps) {
   const ref = useRef<HTMLElement>(null)
   const reduced = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '18%'])
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1.04, 1.14])
-  const contentY = useTransform(scrollYProgress, [0, 1], ['0%', '10%'])
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.15])
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1.04, 1.15])
+  const contentY = useTransform(scrollYProgress, [0, 1], ['0%', '12%'])
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.08])
 
   const fadeUp = (delay: number) => ({
-    initial: reduced ? { opacity: 1 } : { opacity: 0, y: 30 },
+    initial: reduced ? { opacity: 1 } : { opacity: 0, y: 28 },
     animate: { opacity: 1, y: 0 },
-    transition: { duration: reduced ? 0.01 : 0.85, delay: reduced ? 0 : delay, ease: EASE },
+    transition: { duration: reduced ? 0.01 : 0.9, delay: reduced ? 0 : delay, ease: EASE },
   })
-
-  const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' })
-  }
 
   return (
     <section
       id="top"
       ref={ref}
-      className="relative flex min-h-[100svh] items-center overflow-hidden bg-ink pt-20"
+      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-void pt-20"
       aria-label="Introduction"
     >
-      {/* Cinematic background plate with subtle parallax */}
+      {/* Full-screen cinematic 3D artwork with parallax */}
       <motion.div
         className="absolute inset-0 z-0"
         style={reduced ? undefined : { y: bgY, scale: bgScale }}
         aria-hidden="true"
       >
-        <img
-          src={asset('/images/hero.svg')}
+        <Picture
+          src={site.heroArt.image}
+          avif={site.heroArt.avif}
+          blur={site.heroArt.blur}
           alt=""
+          className="h-full w-full"
+          imgClassName="opacity-90"
+          loading="eager"
           fetchPriority="high"
-          className="h-full w-full object-cover object-center opacity-85"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-ink/15" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/70" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_45%,rgba(255,107,53,0.12),transparent_55%)]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-void via-void/85 to-void/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-void via-transparent to-void/70" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_74%_44%,rgba(255,106,43,0.16),transparent_55%)]" />
+        <div className="art-vignette" />
       </motion.div>
 
-      {/* Subtle architectural grid */}
+      {/* Ambient architectural grid & film grain */}
       <div
-        className="pointer-events-none absolute inset-0 z-[1] opacity-[0.06]"
+        className="pointer-events-none absolute inset-0 z-[1] opacity-[0.055]"
         style={{
           backgroundImage:
             'linear-gradient(to right, rgba(255,255,255,.5) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.5) 1px, transparent 1px)',
@@ -61,112 +65,102 @@ export function Hero() {
         }}
         aria-hidden="true"
       />
+      <div className="film-grain absolute inset-0 z-[1]" aria-hidden="true" />
 
+      {/* Main editorial lockup */}
       <motion.div
-        className="section-container relative z-10 py-20 sm:py-28"
+        className="section-container relative z-10 flex flex-1 flex-col justify-center py-14 sm:py-20"
         style={reduced ? undefined : { y: contentY, opacity: contentOpacity }}
       >
-        <div className="max-w-4xl">
-          <motion.div {...fadeUp(0.05)} className="mb-7 flex flex-wrap items-center gap-4">
-            <span className="inline-flex items-center gap-2.5 border border-accent/40 bg-accent/5 px-3 py-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+        <div className="max-w-5xl">
+          <motion.div {...fadeUp(0.05)} className="mb-8 flex flex-wrap items-center gap-4">
+            <span className="inline-flex items-center gap-2.5 border border-accent/45 bg-accent/5 px-3.5 py-1.5">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse-soft" />
               <span className="label-mono text-[10px] text-accent">{site.brand.name}</span>
             </span>
-            <span className="label-mono text-[10px] text-white/50">
-              3D ARTIST &amp; VISUAL CREATOR
-            </span>
+            <span className="label-mono text-[10px] text-white/50">Portfolio / 2026</span>
           </motion.div>
 
-          <h1 className="font-display text-[clamp(2.85rem,9.2vw,8.25rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.045em]">
-            {['CRAFTING', 'WORLDS IN', '3D.'].map((word, i) => (
-              <span key={word} className="block overflow-hidden">
+          <h1 className="font-display text-[clamp(3rem,10.2vw,9.5rem)] font-extrabold uppercase leading-[0.88] tracking-[-0.055em]">
+            {[site.brand.headlineLineOne, site.brand.headlineLineTwo].map((line, i) => (
+              <span key={line} className="block overflow-hidden pb-[0.06em]">
                 <motion.span
-                  className={`inline-block ${i === 2 ? 'text-accent' : ''}`}
-                  initial={reduced ? { opacity: 1 } : { y: '105%' }}
+                  className="inline-block"
+                  initial={reduced ? { opacity: 1 } : { y: '108%' }}
                   animate={{ y: 0 }}
                   transition={{
-                    duration: reduced ? 0.01 : 0.95,
-                    delay: reduced ? 0 : 0.12 + i * 0.12,
+                    duration: reduced ? 0.01 : 1.05,
+                    delay: reduced ? 0 : 0.12 + i * 0.14,
                     ease: EASE,
                   }}
                 >
-                  {word}
+                  {i === 1 && line.includes('3D.') ? (
+                    <>
+                      {line.split('3D.')[0]}
+                      <span className="text-accent">3D.</span>
+                    </>
+                  ) : (
+                    line
+                  )}
                 </motion.span>
               </span>
             ))}
           </h1>
 
-          <motion.p
-            {...fadeUp(0.45)}
-            className="mt-7 font-display text-base font-bold uppercase tracking-[0.18em] text-white/90 sm:text-lg"
-          >
-            {site.brand.subtitle}
-          </motion.p>
+          <motion.div {...fadeUp(0.44)} className="mt-8 flex flex-col gap-4 sm:mt-10">
+            <p className="font-display text-sm font-bold uppercase tracking-[0.2em] text-white/95 sm:text-lg">
+              {site.brand.subtitle}
+            </p>
+            <p className="max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+              {site.brand.intro}
+            </p>
+          </motion.div>
 
-          <motion.p
-            {...fadeUp(0.55)}
-            className="mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-lg"
-          >
-            {site.brand.intro}
-          </motion.p>
-
-          <motion.div {...fadeUp(0.65)} className="mt-9 flex flex-wrap items-center gap-3 sm:gap-4">
+          <motion.div {...fadeUp(0.58)} className="mt-9 flex flex-wrap items-center gap-3 sm:mt-11 sm:gap-4">
             <button
               type="button"
-              onClick={() => scrollTo('work')}
-              className="group inline-flex items-center gap-3 bg-accent px-6 py-4 text-xs font-bold uppercase tracking-[0.16em] text-ink transition-colors hover:bg-white sm:px-8"
+              onClick={onExplore}
+              className="group inline-flex items-center gap-3 bg-accent px-7 py-4 text-xs font-bold uppercase tracking-[0.16em] text-void transition-colors hover:bg-primary sm:px-9"
             >
               Explore My Work
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </button>
             <button
               type="button"
-              onClick={() => scrollTo('contact')}
-              className="inline-flex items-center gap-3 border border-white/25 px-6 py-4 text-xs font-bold uppercase tracking-[0.16em] text-white transition-colors hover:border-accent hover:text-accent sm:px-8"
+              onClick={onShowreel}
+              className="group inline-flex items-center gap-3 border border-white/25 px-7 py-4 text-xs font-bold uppercase tracking-[0.16em] text-white transition-colors hover:border-accent hover:text-accent sm:px-9"
             >
-              Contact Me
+              <Play className="h-3.5 w-3.5 fill-current" />
+              Watch Showreel
             </button>
-          </motion.div>
-
-          <motion.div
-            {...fadeUp(0.78)}
-            className="mt-10 flex flex-wrap items-center gap-6 border-t border-white/10 pt-7"
-          >
-            <span className="label-mono text-[10px] text-white/40">Find me on</span>
-            <ConfigurableLink
-              href={site.socials.github.href}
-              label="GitHub"
-              hint={site.socials.github.handle}
-              className="group inline-flex items-center gap-2 text-sm text-white/80 transition-colors hover:text-accent"
-            >
-              <GitHubIcon className="h-4 w-4" />
-              <span>GitHub</span>
-            </ConfigurableLink>
-            <ConfigurableLink
-              href={site.socials.artstation.href}
-              label="ArtStation"
-              hint={site.socials.artstation.handle}
-              className="group inline-flex items-center gap-2 text-sm text-white/80 transition-colors hover:text-accent"
-            >
-              <Palette className="h-4 w-4" />
-              <span>ArtStation</span>
-            </ConfigurableLink>
           </motion.div>
         </div>
       </motion.div>
 
-      {/* Bottom editorial bar */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 hidden border-t border-white/10 bg-ink/35 backdrop-blur-[2px] sm:block">
-        <div className="section-container flex h-14 items-center justify-between">
-          <span className="label-mono text-[10px] text-white/50">Scroll to explore</span>
+      {/* Giant NILANSHU signature + scroll indicator */}
+      <div className="relative z-10 border-t border-white/10 bg-void/40 backdrop-blur-[2px]">
+        <div className="section-container flex items-end justify-between gap-6 pt-4 pb-5 sm:pt-5 sm:pb-7">
+          <motion.p
+            initial={reduced ? { opacity: 1 } : { opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: reduced ? 0.01 : 1, delay: reduced ? 0 : 0.7, ease: EASE }}
+            className="select-none font-display text-[clamp(2.5rem,9.5vw,8.5rem)] font-extrabold uppercase leading-[0.82] tracking-[-0.055em] text-stroke"
+          >
+            {site.brand.name}
+            <span className="text-accent">.</span>
+          </motion.p>
+
           <button
             type="button"
-            onClick={() => scrollTo('about')}
-            aria-label="Scroll to About section"
-            className="pointer-events-auto group flex items-center gap-3 text-white/60 transition-colors hover:text-accent"
+            onClick={onExplore}
+            aria-label="Scroll to explore the portfolio"
+            className="group hidden shrink-0 flex-col items-center gap-3 pb-1 text-white/55 transition-colors hover:text-accent sm:flex"
           >
-            <span className="label-mono text-[10px]">About</span>
-            <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-1" />
+            <span className="label-mono text-[10px]">Scroll to explore</span>
+            <span className="relative flex h-12 w-6 items-start justify-center overflow-hidden border border-white/25 pt-1.5 transition-colors group-hover:border-accent">
+              <span className="h-3 w-px bg-accent animate-scroll-line" />
+            </span>
+            <ArrowDown className="h-3.5 w-3.5 transition-transform group-hover:translate-y-1" />
           </button>
         </div>
       </div>
