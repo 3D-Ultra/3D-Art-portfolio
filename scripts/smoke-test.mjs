@@ -27,7 +27,13 @@ try {
     if (msg.type() === 'error') errors.push(`console: ${msg.text()}`)
   })
   page.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`))
-  page.on('requestfailed', (req) => failedRequests.push(`${req.url()} — ${req.failure()?.errorText}`))
+  page.on('requestfailed', (req) => {
+    const reason = req.failure()?.errorText ?? ''
+    // Browsers cancel in-flight image requests when an SPA filter or route
+    // transition unmounts them — that is normal, not a broken asset.
+    if (reason === 'net::ERR_ABORTED') return
+    failedRequests.push(`${req.url()} — ${reason}`)
+  })
 
   await page.goto(URL, { waitUntil: 'networkidle' })
   await page.waitForTimeout(1700)
@@ -38,15 +44,25 @@ try {
   check('Hero name prominent', (await page.locator('#top').innerText()).includes('NILANSHU'))
   await page.screenshot({ path: `${OUT}/desktop-hero.png` })
 
-  // Scroll through the page to trigger lazy-loaded images
-  await page.evaluate(async () => {
-    for (let y = 0; y <= document.body.scrollHeight; y += 500) {
-      window.scrollTo({ top: y, behavior: 'instant' })
-      await new Promise((r) => setTimeout(r, 80))
-    }
-    window.scrollTo({ top: 0, behavior: 'instant' })
-  })
-  await page.waitForTimeout(1400)
+  // Visit each lazy-loaded section and wait for its artwork to finish loading
+  // before moving on (live CDN connections can be much slower than localhost).
+  for (const id of ['about', 'work', 'showreel']) {
+    await page.locator(`#${id}`).scrollIntoViewIfNeeded()
+    await page.waitForTimeout(300)
+    await page.evaluate(async () => {
+      const deadline = Date.now() + 20000
+      while (Date.now() < deadline) {
+        const inView = Array.from(document.images).filter((img) => {
+          const rect = img.getBoundingClientRect()
+          return rect.bottom > -300 && rect.top < window.innerHeight + 300
+        })
+        if (inView.length && inView.every((img) => img.complete && img.naturalWidth > 0)) break
+        await new Promise((r) => setTimeout(r, 200))
+      }
+    })
+  }
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+  await page.waitForTimeout(700)
 
   const imgReport = await page.evaluate(() =>
     Array.from(document.images).map((img) => ({
@@ -92,6 +108,17 @@ try {
   }
   await page.screenshot({ path: `${OUT}/desktop-gallery.png` })
 
+  // Let the filtered gallery's artwork finish downloading before navigating away,
+  // otherwise slow live connections report benign ERR_ABORTED requests.
+  await page.evaluate(async () => {
+    const deadline = Date.now() + 15000
+    while (Date.now() < deadline) {
+      const imgs = Array.from(document.querySelectorAll('#work article img'))
+      if (imgs.length && imgs.every((img) => img.complete)) break
+      await new Promise((r) => setTimeout(r, 200))
+    }
+  })
+
   // Project detail page
   await page.locator('#work article button').first().click()
   await page.waitForTimeout(700)
@@ -106,15 +133,49 @@ try {
   await page.waitForTimeout(1500)
   check('Detail page survives refresh', (await page.locator('main h1').textContent()) === detailTitle)
 
+  // On slower live networks the cover/gallery images may still be streaming in
+  // after `networkidle`; wait for them so later navigation doesn't abort them.
+  await page.evaluate(async () => {
+    const deadline = Date.now() + 15000
+    while (Date.now() < deadline) {
+      // Ignore off-screen lazy images that haven't started loading yet.
+      const pending = Array.from(document.images).filter((img) => !img.complete && img.loading !== 'lazy')
+      if (!pending.length) break
+      await new Promise((r) => setTimeout(r, 200))
+    }
+  })
+
   // Lightbox
   const galleryButton = page.getByRole('button', { name: /Expand image/i }).first()
   await galleryButton.scrollIntoViewIfNeeded()
   await page.waitForTimeout(1100) // allow clip reveal to finish
+  // Let the newly visible image finish downloading before opening/closing the lightbox.
+  await page.evaluate(async () => {
+    const deadline = Date.now() + 15000
+    while (Date.now() < deadline) {
+      const pending = Array.from(document.images).filter((img) => {
+        if (img.complete) return false
+        const rect = img.getBoundingClientRect()
+        const inView = rect.bottom > 0 && rect.top < window.innerHeight
+        return img.loading !== 'lazy' || inView
+      })
+      if (!pending.length) break
+      await new Promise((r) => setTimeout(r, 200))
+    }
+  })
   await galleryButton.click()
   await page.waitForTimeout(350)
   check('Image lightbox opens', (await page.getByRole('dialog', { name: 'Expanded project image' }).count()) === 1)
   await page.keyboard.press('ArrowRight')
   await page.waitForTimeout(200)
+  await page.evaluate(async () => {
+    const deadline = Date.now() + 15000
+    while (Date.now() < deadline) {
+      const imgs = Array.from(document.querySelectorAll('[role="dialog"] img'))
+      if (imgs.length && imgs.every((img) => img.complete)) break
+      await new Promise((r) => setTimeout(r, 200))
+    }
+  })
   await page.keyboard.press('Escape')
   await page.waitForTimeout(350)
   check('Image lightbox closes', (await page.getByRole('dialog', { name: 'Expanded project image' }).count()) === 0)
@@ -125,6 +186,14 @@ try {
   await page.waitForTimeout(700)
   const after = await page.locator('main h1').textContent()
   check('Next project navigation', before !== after, `${before} → ${after}`)
+  await page.evaluate(async () => {
+    const deadline = Date.now() + 15000
+    while (Date.now() < deadline) {
+      const pending = Array.from(document.images).filter((img) => !img.complete && img.loading !== 'lazy')
+      if (!pending.length) break
+      await new Promise((r) => setTimeout(r, 200))
+    }
+  })
   await page.getByRole('button', { name: /Back to Work/i }).first().click()
   await page.waitForTimeout(700)
   check('Back to Work returns home', (await page.locator('#hero, #top').count()) > 0)
