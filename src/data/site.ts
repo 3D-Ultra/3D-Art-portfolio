@@ -37,7 +37,7 @@ export const site = {
     headlineLineOne: 'IMAGINATION',
     headlineLineTwo: 'BUILT IN 3D.',
     headline: 'IMAGINATION BUILT IN 3D.',
-    subtitle: '3D Artist / Digital Creator / Visual Storyteller',
+    subtitle: '3D Artist / Visual Creator',
     intro: 'Turning imagination into immersive visual experiences.',
     location: 'Independent 3D Artist',
     status: 'Open to learning, collaborating & creating',

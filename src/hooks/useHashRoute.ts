@@ -6,7 +6,7 @@ export type Route =
   | { view: 'project'; id: string }
   | { view: 'not-found' }
 
-const SECTION_IDS = new Set(['top', 'about', 'work', 'showreel', 'skills', 'process', 'contact'])
+const SECTION_IDS = new Set(['top', 'about', 'explore-3d', 'work', 'showreel', 'skills', 'process', 'contact'])
 
 function readRoute(): Route {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '')

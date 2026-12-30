@@ -4,6 +4,7 @@ import { ConfigurableLink } from './ConfigurableLink'
 
 const LINKS = [
   { id: 'about', label: 'About' },
+  { id: 'explore-3d', label: 'Explore in 3D' },
   { id: 'work', label: 'Work' },
   { id: 'showreel', label: 'Showreel' },
   { id: 'skills', label: 'Skills' },
@@ -76,8 +77,8 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-16 overflow-hidden border-t border-white/10 pt-6">
-          <p className="select-none font-display text-[clamp(3rem,14vw,12rem)] font-extrabold uppercase leading-[0.85] tracking-[-0.06em] text-stroke">
+        <div className="wordmark-cq mt-16 overflow-hidden border-t border-white/10 pt-6">
+          <p className="footer-wordmark select-none whitespace-nowrap font-display font-extrabold uppercase leading-[0.85] text-stroke">
             {site.brand.name}
           </p>
         </div>

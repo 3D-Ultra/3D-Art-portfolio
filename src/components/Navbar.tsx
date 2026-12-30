@@ -8,6 +8,7 @@ import type { Route } from '../hooks/useHashRoute'
 
 const NAV_ITEMS = [
   { id: 'about', label: 'About' },
+  { id: 'explore-3d', label: '3D' },
   { id: 'work', label: 'Work' },
   { id: 'showreel', label: 'Showreel' },
   { id: 'skills', label: 'Skills' },

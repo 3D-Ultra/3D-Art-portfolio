@@ -62,8 +62,8 @@ export function Cursor() {
         animate={{
           width: size,
           height: size,
-          backgroundColor: mode === 'view' ? 'rgba(255,106,43,0.92)' : 'rgba(255,106,43,0)',
-          borderColor: mode === 'idle' ? 'rgba(255,106,43,0.4)' : 'rgba(255,106,43,0.95)',
+          backgroundColor: mode === 'view' ? 'rgba(255,107,53,0.92)' : 'rgba(255,107,53,0)',
+          borderColor: mode === 'idle' ? 'rgba(255,107,53,0.4)' : 'rgba(255,107,53,0.95)',
         }}
         transition={{ duration: 0.22, ease: 'easeOut' }}
       >

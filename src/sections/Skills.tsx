@@ -13,7 +13,7 @@ export function Skills() {
     <section id="skills" className="relative scroll-mt-20 border-t border-white/10 bg-void py-24 sm:py-36">
       <div className="section-container">
         <SectionHeading
-          eyebrow="04 / Skills & Software"
+          eyebrow="05 / Skills & Software"
           title="THE CREATIVE TOOLKIT."
           description="A growing set of 3D disciplines and the tools I use to explore them — always learning, always refining."
         />

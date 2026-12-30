@@ -5,7 +5,7 @@
   --color-ink: #090909;
   --color-charcoal: #131211;
   --color-surface: #1a1817;
-  --color-accent: #ff6a2b;
+  --color-accent: #ff6b35;
   --color-accent-soft: #ffa05c;
   --color-primary: #f7f4f0;
   --color-muted: #9a938d;
@@ -18,9 +18,9 @@
 @layer base {
   :root {
     color-scheme: dark;
-    --accent: #ff6a2b;
+    --accent: #ff6b35;
     --line: rgba(255, 255, 255, 0.1);
-    --glow: rgba(255, 106, 43, 0.16);
+    --glow: rgba(255, 107, 53, 0.16);
   }
 
   html {
@@ -43,7 +43,7 @@
   }
 
   ::selection {
-    background: #ff6a2b;
+    background: #ff6b35;
     color: #070707;
   }
 
@@ -57,7 +57,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #ff6a2b;
+    outline: 2px solid #ff6b35;
     outline-offset: 4px;
     border-radius: 2px;
   }
@@ -78,16 +78,16 @@
     border-radius: 4px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #ff6a2b;
+    background: #ff6b35;
   }
 }
 
 /* ── Editorial layout utilities ─────────────────────────────────────────── */
 .section-container {
   width: 100%;
-  max-width: 1560px;
+  max-width: 1600px;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 5vw, 5.5rem);
+  padding-inline: clamp(1rem, 3.6vw, 3.5rem);
 }
 
 .eyebrow {
@@ -95,7 +95,7 @@
   font-size: 0.6875rem;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: #ff6a2b;
+  color: #ff6b35;
 }
 
 .label-mono {
@@ -115,7 +115,7 @@
 }
 
 .text-stroke-accent {
-  -webkit-text-stroke: 1px rgba(255, 106, 43, 0.6);
+  -webkit-text-stroke: 1px rgba(255, 107, 53, 0.6);
   color: transparent;
 }
 
@@ -156,7 +156,7 @@
 }
 
 .ambient-glow {
-  background: radial-gradient(circle at 50% 50%, rgba(255, 106, 43, 0.18), transparent 68%);
+  background: radial-gradient(circle at 50% 50%, rgba(255, 107, 53, 0.18), transparent 68%);
 }
 
 /* ── Subtle ambient motion (GPU-composited only) ───────────────────────── */
@@ -184,6 +184,111 @@
 .animate-scroll-line { animation: scroll-line 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
 .animate-pulse-soft { animation: pulse-soft 4s ease-in-out infinite; }
 .animate-marquee { animation: marquee 42s linear infinite; }
+
+/* ── Hero typography: sized against the column, never the viewport ───────
+   The headline and outlined signature use container query units so they
+   always fill their column exactly and can never overflow — from 320px
+   phones to ultra-wide monitors. The vw-based declaration above each cqw
+   rule is a fallback for browsers without container queries. */
+.hero-cq {
+  container-type: inline-size;
+}
+
+.hero-title {
+  font-size: clamp(1.5rem, 11.2vw - 0.55rem, 9.4rem);
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+}
+
+.hero-signature {
+  font-size: clamp(1.5rem, 11.2vw - 0.55rem, 9.4rem);
+  line-height: 0.82;
+  letter-spacing: -0.055em;
+}
+
+@supports (font-size: 1cqw) {
+  .hero-title {
+    /* "IMAGINATION" measures 10.735em wide in Syne 800 at -0.055em tracking →
+       9.12cqw fills ~98% of the column. */
+    font-size: clamp(1.5rem, 9.12cqw, 11rem);
+  }
+  .hero-signature {
+    font-size: clamp(1.5rem, 11.2cqw - 0.55rem, 9.4rem);
+  }
+}
+
+@media (min-width: 640px) {
+  .hero-signature {
+    /* Leaves room for the "Scroll to explore" label beside the signature. */
+    font-size: clamp(2rem, 11.2vw - 1.25rem, 9.4rem);
+  }
+  @supports (font-size: 1cqw) {
+    .hero-signature {
+      font-size: clamp(2rem, 11.2cqw - 1.25rem, 9.4rem);
+    }
+  }
+}
+
+/* ── Outlined wordmarks (hero signature, footer) ─────────────────────────── */
+.wordmark-cq {
+  container-type: inline-size;
+}
+
+.footer-wordmark {
+  font-size: clamp(1.5rem, 11vw, 12rem);
+  letter-spacing: -0.06em;
+}
+
+@supports (font-size: 1cqw) {
+  .footer-wordmark {
+    /* "NILANSHU" (8 glyphs + dot) measures ~8.6em wide at -0.06em tracking →
+       11.3cqw fills ~97% of the footer column at every width. */
+    font-size: clamp(1.5rem, 11.3cqw, 12rem);
+  }
+}
+
+/* ── Interactive 3D stage ──────────────────────────────────────────────── */
+.viewer-stage {
+  background-color: #070605;
+  transition: border-color 0.4s ease;
+}
+
+.viewer-backdrop {
+  background:
+    radial-gradient(72% 62% at 50% 44%, #231a13 0%, #100d0a 54%, #080706 100%);
+}
+
+.viewer-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  outline: none;
+  --poster-color: transparent;
+  --progress-bar-color: transparent;
+  --progress-bar-height: 0px;
+  --progress-mask: transparent;
+}
+
+.viewer-stage:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  aspect-ratio: auto;
+  border-color: transparent;
+}
+
+.viewer-stage[data-pseudo-fullscreen='true'] {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  aspect-ratio: auto;
+  border-color: transparent;
+}
 
 /* Hide custom cursor on touch / coarse pointer devices */
 @media (hover: none), (pointer: coarse) {

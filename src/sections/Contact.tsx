@@ -35,7 +35,7 @@ export function Contact() {
           <Reveal>
             <div className="mb-6 flex items-center justify-center gap-4">
               <span className="h-px w-10 bg-accent/70" />
-              <p className="eyebrow">06 / Contact</p>
+              <p className="eyebrow">07 / Contact</p>
               <span className="h-px w-10 bg-accent/70" />
             </div>
             <h2 className="font-display text-[clamp(2.5rem,7.5vw,6.5rem)] font-extrabold uppercase leading-[0.94] tracking-[-0.05em]">

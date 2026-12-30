@@ -9,9 +9,15 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "art:build": "python scripts/generate_art.py && node scripts/build_artwork.mjs",
-    "optimize:art": "node scripts/optimize-renders.mjs"
+    "optimize:art": "node scripts/optimize-renders.mjs",
+    "optimize:model": "npx --yes @gltf-transform/cli@4.5.1 optimize art-source/models/guitar-original.glb public/models/guitar.glb --compress quantize --weld true",
+    "env:build": "node scripts/generate-studio-env.mjs",
+    "test:smoke": "node scripts/smoke-test.mjs",
+    "test:viewer": "node scripts/test-viewer.mjs",
+    "test:responsive": "node scripts/test-responsive.mjs"
   },
   "dependencies": {
+    "@google/model-viewer": "4.4.0",
     "@tailwindcss/vite": "^4.3.5",
     "framer-motion": "^15.0.4",
     "lucide-react": "^1.97.0",

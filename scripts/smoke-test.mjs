@@ -36,12 +36,19 @@ try {
   })
 
   await page.goto(URL, { waitUntil: 'networkidle' })
-  await page.waitForTimeout(1700)
+  let loaderDismissed = true
+  try {
+    await page.locator('text=Loading experience').waitFor({ state: 'detached', timeout: 8000 })
+  } catch {
+    loaderDismissed = false
+  }
+  await page.waitForTimeout(1900)
 
-  check('Loader dismissed', (await page.locator('text=Loading experience').count()) === 0)
+  check('Loader dismissed', loaderDismissed)
   check('Hero headline', (await page.locator('h1').innerText()).includes('IMAGINATION'))
-  check('Hero subtitle', await page.getByText('3D Artist / Digital Creator / Visual Storyteller').first().isVisible())
+  check('Hero subtitle', await page.getByText('3D Artist / Visual Creator').first().isVisible())
   check('Hero name prominent', (await page.locator('#top').innerText()).includes('NILANSHU'))
+  check('Explore in 3D section present', (await page.locator('#explore-3d').count()) === 1)
   await page.screenshot({ path: `${OUT}/desktop-hero.png` })
 
   // Visit each lazy-loaded section and wait for its artwork to finish loading
@@ -78,6 +85,7 @@ try {
   // Navigation items
   for (const [label, id] of [
     ['About', 'about'],
+    ['3D', 'explore-3d'],
     ['Work', 'work'],
     ['Showreel', 'showreel'],
     ['Skills', 'skills'],

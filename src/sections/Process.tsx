@@ -19,7 +19,7 @@ export function Process() {
         <Reveal>
           <div className="flex items-center gap-4">
             <span className="h-px w-10 bg-accent/70" />
-            <p className="eyebrow">05 / Creative Process</p>
+            <p className="eyebrow">06 / Creative Process</p>
           </div>
           <h2 className="mt-6 font-display text-[clamp(2.4rem,6.2vw,5.5rem)] font-extrabold uppercase leading-[0.96] tracking-[-0.05em]">
             FROM IDEA TO <span className="serif-italic font-normal normal-case text-accent">final frame.</span>
@@ -47,7 +47,7 @@ export function Process() {
                   <span
                     className={`absolute -left-[31px] top-2 flex h-3 w-3 items-center justify-center rounded-full border transition-all sm:-left-[43px] ${
                       isActive
-                        ? 'border-accent bg-accent shadow-[0_0_18px_rgba(255,106,43,0.65)]'
+                        ? 'border-accent bg-accent shadow-[0_0_18px_rgba(255,107,53,0.65)]'
                         : 'border-white/30 bg-void'
                     }`}
                     aria-hidden="true"

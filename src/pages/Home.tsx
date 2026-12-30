@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ShowreelModal } from '../components/ShowreelModal'
 import { About } from '../sections/About'
 import { Contact } from '../sections/Contact'
+import { ExploreIn3D } from '../sections/ExploreIn3D'
 import { Hero } from '../sections/Hero'
 import { Process } from '../sections/Process'
 import { Projects } from '../sections/Projects'
@@ -20,8 +21,14 @@ export function Home({ onNavigate }: HomeProps) {
 
   return (
     <>
-      <Hero onExplore={() => scrollTo('work')} onShowreel={() => setShowreelOpen(true)} />
+      <Hero
+        onExplore={() => scrollTo('work')}
+        onContact={() => scrollTo('contact')}
+        onExplore3D={() => scrollTo('explore-3d')}
+        onShowreel={() => setShowreelOpen(true)}
+      />
       <About />
+      <ExploreIn3D />
       <Projects onOpenProject={(project: Project) => onNavigate(`#/project/${project.id}`)} />
       <Showreel onPlay={() => setShowreelOpen(true)} />
       <Skills />

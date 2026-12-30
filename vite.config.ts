@@ -9,5 +9,8 @@ export default defineConfig(({ command }) => ({
   plugins: [react(), tailwindcss()],
   build: {
     target: 'es2020',
+    // The 1 MB model-viewer/Three.js chunk is an intentional lazy chunk fetched
+    // only when #explore-3d approaches the viewport; don't warn about its size.
+    chunkSizeWarningLimit: 1100,
   },
 }))

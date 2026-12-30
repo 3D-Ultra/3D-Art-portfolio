@@ -19,7 +19,7 @@ export function Showreel({ onPlay }: ShowreelProps) {
           <Reveal>
             <div className="flex items-center gap-4">
               <span className="h-px w-10 bg-accent/70" />
-              <p className="eyebrow">03 / Showreel</p>
+              <p className="eyebrow">04 / Showreel</p>
             </div>
             <h2 className="mt-6 font-display text-[clamp(2.4rem,6.2vw,5.5rem)] font-extrabold uppercase leading-[0.96] tracking-[-0.05em]">
               MOTION IN <span className="text-accent">FOCUS.</span>
@@ -69,9 +69,9 @@ export function Showreel({ onPlay }: ShowreelProps) {
                       ? undefined
                       : {
                           boxShadow: [
-                            '0 0 0 0 rgba(255,106,43,0)',
-                            '0 0 0 20px rgba(255,106,43,0.14)',
-                            '0 0 0 0 rgba(255,106,43,0)',
+                            '0 0 0 0 rgba(255,107,53,0)',
+                            '0 0 0 20px rgba(255,107,53,0.14)',
+                            '0 0 0 0 rgba(255,107,53,0)',
                           ],
                         }
                   }

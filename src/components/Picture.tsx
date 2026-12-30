@@ -11,6 +11,10 @@ interface PictureProps {
   loading?: 'lazy' | 'eager'
   fetchPriority?: 'high' | 'low' | 'auto'
   sizes?: string
+  /** How the main image fills its box. Defaults to cover. */
+  fit?: 'cover' | 'contain'
+  /** Surface behind the image while it loads. Use 'none' when layering over a styled stage. */
+  background?: 'charcoal' | 'none'
 }
 
 /**
@@ -28,12 +32,16 @@ export function Picture({
   loading = 'lazy',
   fetchPriority,
   sizes,
+  fit = 'cover',
+  background = 'charcoal',
 }: PictureProps) {
   const [loaded, setLoaded] = useState(false)
   const isExternal = /^(https?:)?\/\//i.test(src)
 
   return (
-    <div className={`relative overflow-hidden bg-charcoal ${className}`}>
+    <div
+      className={`relative overflow-hidden ${background === 'charcoal' ? 'bg-charcoal' : 'bg-transparent'} ${className}`}
+    >
       {blur && !loaded && (
         <img
           src={asset(blur)}
@@ -54,7 +62,7 @@ export function Picture({
           decoding="async"
           fetchPriority={fetchPriority}
           onLoad={() => setLoaded(true)}
-          className={`h-full w-full object-cover transition-opacity duration-700 ease-out ${
+          className={`h-full w-full ${fit === 'contain' ? 'object-contain' : 'object-cover'} transition-opacity duration-700 ease-out ${
             loaded ? 'opacity-100' : 'opacity-0'
           } ${imgClassName}`}
         />
