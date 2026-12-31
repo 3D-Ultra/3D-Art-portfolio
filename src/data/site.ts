@@ -95,7 +95,7 @@ export const site = {
     lead: "I'm an aspiring 3D artist passionate about creating immersive environments, detailed 3D models and cinematic visual experiences. I enjoy experimenting with modelling, materials, lighting, animation and visual storytelling. I'm constantly learning and pushing my creative boundaries.",
     secondary:
       'Every project is an exploration — of form, light, mood and the small details that make a digital world feel alive. My focus is on growing a body of original work rooted in craft, curiosity and cinematic composition.',
-    portrait: '/images/profile.webp',
+    portrait: '/images/profile.jpg',
     portraitAvif: '/images/profile.avif',
     portraitBlur: '/images/profile.blur.webp',
     portraitAlt: 'Atmospheric 3D studio portrait placeholder representing Nilanshu',
